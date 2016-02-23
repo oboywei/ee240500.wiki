@@ -7,7 +7,7 @@
 ###Introduce kermit
 * **Introduction** 
 kermit是一種軟體網路管理協定與網路連線軟體的通稱，可被各種作業系統使用。
-* **Related parts of our lab** 
+* **Related parts of our lab**  
 藉由kermit我們可以以RS-232纜線連結我們的Ubuntu host與board。
 * **Questions about the topic or our lab** 
 這部分沒什麼問題。
