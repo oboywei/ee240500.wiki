@@ -1,8 +1,8 @@
 #Lab2 preview report
 ###Topics
-*Introduce kermit 
-*Introduce U-boot 
-*Introduce TFTP 
+* Introduce kermit 
+* Introduce U-boot 
+* Introduce TFTP 
 
 ###Introduce kermit
 * **Introduction**
