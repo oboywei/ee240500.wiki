@@ -14,6 +14,16 @@
 ### CMake 
 * **Introduction**  
  CMake是個開源的跨平台自動化建構系統，是''cross platform make''的縮寫，但是和Unix上常見的「make」系統是分開的，而且更為高階。
+功能介紹:
+1.組態檔是用一種建構軟體專用的特殊程式語言寫的CMake腳本。
+2.內建C語言、C++、Fortran、Java的自動相依性分析功能。
+3.經由CMake腳本語言支援SWIG、Qt、FLTK。
+4.內建對微軟Visual Studio .NET和過去的Visual Studio版本的支援，可以產生.dsp、.sln和.vcproj檔。
+5.用傳統的時間標籤偵測檔案內容的改變。
+6.支援平行建構（在多台電腦上同時建構）
+7.在許多作業系統上進行跨平台編譯，包括 Linux、與POSIX相容的系統（AIX、*BSD系統、HP-UX、IRIX、MinGW/MSYS、Solaris）、Mac OS X和微軟Windows 95/98/NT/2000/XP等。
+8.產生可以給Graphviz用的全局相依圖。
+9.已經和Dart、CTest和CPack等軟體測試和釋出的工具整合。
 * **Related parts of our lab**  
  我們用CMake為OpenCV做自動的cross-compile。
 * **Questions about the topic or our lab**
