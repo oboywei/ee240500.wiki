@@ -15,8 +15,12 @@ debugger常見用以偵測錯誤的方式像是逐行執行、設定breakpoint�
 
 ### System emulator 
 * **Introduction**  
+模擬處理器的軟體可以在一平台上模擬執行另一平台上的軟體，藉此就在另一硬體平台不available時仍可以進行開發。   
+本lab中使用的模擬器是QEMU，其主要有兩種模式:    
+1. User mode: 可以啟動那些為不同中央處理器編譯的Linux程式。    
+2. System mode:可以模擬整個電腦系統，像是中央處理器等等，也能在一台電腦上模擬其他的虛擬電腦。    
 
 * **Related parts of our lab**  
-
+我們將要在板子上的執行halloworld程式進行cross-compile後，在QEMU中模擬在板子上執行，並在host端執行GDB，QEMU上執行gdbserver，此動作稱為「remote debug」，如此一來在板子執行程式之前就可以先在模擬器中把程式中的bug去除，當板子真正執行程式時，就不用擔心程式本身的bug，而可以專注解決在硬體上的問題。
 * **Questions about the topic or our lab**
 
