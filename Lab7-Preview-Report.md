@@ -23,4 +23,4 @@ debugger常見用以偵測錯誤的方式像是逐行執行、設定breakpoint�
 * **Related parts of our lab**  
 我們將要在板子上的執行halloworld程式進行cross-compile後，在QEMU中模擬在板子上執行，並在host端執行GDB，QEMU上執行gdbserver，此動作稱為「remote debug」，如此一來在板子執行程式之前就可以先在模擬器中把程式中的bug去除，當板子真正執行程式時，就不用擔心程式本身的bug，而可以專注解決在硬體上的問題。
 * **Questions about the topic or our lab**
-
+什麼是softfloat與hardfloat?
