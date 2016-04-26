@@ -20,7 +20,10 @@
 
 ### GPIO and I2C
 * **Introduction**  
-
+GPIO全名為General Purpose I/O，可以透過I/O腳來執行訊號的輸入或輸出，可以彈性的受軟體控制。   
+GPIO的輸入、輸出信號只有一個bit(0 or 1)，所以我們可以利用它來連結一些較低速的周邊設備。舉例來說，一些簡單的周邊設備只需要開、關兩個狀態即可，如LED燈等等，這樣的設備用GPIO控制就非常的方便。    
+I2C全名為Inter-Integrated Circuit，積體電路匯流排。它是一種串列通訊匯流排，使用內送流量備援容錯機制從架構，由飛利浦公司在1980年代為了讓主機板、嵌入式系統或手機用以連接低速週邊裝置而發展。主要應用在board-to-board，它的設計並不能應用到長距離裝置的通訊。
 * **Related parts of our lab**  
-
+本次Lab中我們學習在板子上測試操作GPIO，之後在板子上就可以藉由GPIO操控其他周邊設備。
 * **Questions about the topic or our lab**
+暫時沒有。
