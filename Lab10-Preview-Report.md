@@ -19,5 +19,5 @@ Compass sensors可以利用地球磁場的方向來判定方位。
 檢測磁場的強度和方向。  
   
 * **Related parts of our lab**  
-
+我們將電子羅盤運用在自走車上，就可以使自走車能夠判定自己所面對的方位。
 * **Questions about the topic or our lab**
