@@ -1,7 +1,7 @@
 # Lab11 Preview Report 
 ### Topics
-* 
-*
+* Short range and low power wireless protocols
+* AT commands
 
 ### 
 * **Introduction**  
