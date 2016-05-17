@@ -11,11 +11,15 @@ ZigBee與我們常用的Wifi比起來，最大的差別在於，其傳輸速度�
 * **Related parts of our lab**  
    我們用X-Bee來使host與車子連線，這樣就不需要接上實體的線。而X-bee就是建立在ZigBee上的無線通訊模組。
 * **Questions about the topic or our lab**  
-為何之前
 
 ### AT commands
 * **Introduction**  
-  
+  AT commands又名海斯命令集（Hayes command set)。原本是為了海斯智慧300數據機所開發的一種命令語言。這些命令集是由許多短的字串組成長的命令，用於代表撥號、掛號以及改變通訊參數的動作。大部分的數據機都跟隨海斯命令集所制定的規則。      
+海斯指令可以被區分為四個群組：        
+基本指令集：一個大寫字元跟著一個數值，例如：M1        
+延伸指令集：一個"&"以及一個大寫字元跟著一個數值，這是基本指令集的延伸，例如：&M1        
+特殊指令集：通常用一個倒斜線（"\"）或一個百分比符號（"%"）；這很廣泛使用在數據機製造廠商     
+暫存器指令集：Sr＝n 其中 r 代表是暫存器的編號，n代表是要指定給暫存器的數值     
 * **Related parts of our lab**  
-
+我們用AT command來測試XBee，並以此進行操作。
 * **Questions about the topic or our lab**
