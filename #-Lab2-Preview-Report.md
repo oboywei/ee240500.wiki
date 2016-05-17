@@ -1,0 +1,15 @@
+# Lab2 Preview Report 
+### Topics
+* 
+*
+
+### 
+* **Introduction**  
+
+* **Related parts of our lab**  
+   
+* **Questions about the topic or our lab**  
+
+
+### Compass sensors
+* **Introduction**  
