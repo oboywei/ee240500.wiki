@@ -1,3 +1,5 @@
+本project目標為使車子第一次行走一迷宮時，會自動偵測障礙物並尋找新方向。行走完之後會建立一個虛擬的路線圖，並將其簡化。
+之後在板子上經由XBee輸入一指令後，車子會自動依據簡化路線圖行駛，以最快的路線走出迷宮。
 `#include "simpletools.h"`
 `#include "servo.h"`
 `#include "servodiffdrive.h"`
