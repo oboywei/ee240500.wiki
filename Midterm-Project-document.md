@@ -345,9 +345,6 @@ function walking(){
      
    setTimeout(walking,20);
 }
-
-   
-
 `
 本project遇到最大的問題是三軸加速器data的誤差值。
 即使將三軸加速器平放在桌面上，仍會收到一些微幅的加速度變化，
