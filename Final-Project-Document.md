@@ -1,143 +1,143 @@
 本project目標為使車子第一次行走一迷宮時，會自動偵測障礙物並尋找新方向。行走完之後會建立一個虛擬的路線圖，並將其簡化。
 之後在板子上經由XBee輸入一指令後，車子會自動依據簡化路線圖行駛，以最快的路線走出迷宮。       
-`#include "simpletools.h"`
-`#include "servo.h"`
-`#include "servodiffdrive.h"`
-`#include "fdserial.h"`
-`#include "talk.h"`
-`#include "ping.h"`
+`#include "simpletools.h"`  
+`#include "servo.h"`  
+`#include "servodiffdrive.h"`  
+`#include "fdserial.h"`  
+`#include "talk.h"`  
+`#include "ping.h"`  
 
-`#define PIN_SOUND       26 // pin for the speaker, default=26`
-`#define PIN_XBEE_RX      0`
-`#define PIN_XBEE_TX      1`
-`#define PIN_SERVO_LEFT  14`
-`#define PIN_SERVO_RIGHT 15`
-`#define STANDARD_MOTOR  16`
-`#define PING            17`
-`#define mazeHeight      15`
-`#define mazeWidth       15`
-`#define turnTime        500`
-`#define runTime         400`
-`#define endX 1`
-`#define endY 1`
-`#define startX 8`
-`#define startY 15`
-
-`char char2lowercase (char c);`
-
-`int DO = 22, CLK = 23, DI = 24, CS = 25;  `
-
-`char mazeArray[mazeWidth][mazeHeight];`
-  `int endpointX = endX;`
-  `int endpointY = endY;`
-
-`int main (void) {`
-
-   `fdserial *xbee;`
-	`xbee = fdserial_open(PIN_XBEE_RX, PIN_XBEE_TX, 0, 9600);`
-	`drive_pins(PIN_SERVO_LEFT, PIN_SERVO_RIGHT);`
+`#define PIN_SOUND       26 // pin for the speaker, default=26`  
+`#define PIN_XBEE_RX      0`  
+`#define PIN_XBEE_TX      1`  
+`#define PIN_SERVO_LEFT  14`  
+`#define PIN_SERVO_RIGHT 15`  
+`#define STANDARD_MOTOR  16`   
+`#define PING            17`  
+`#define mazeHeight      15`  
+`#define mazeWidth       15`  
+`#define turnTime        500`  
+`#define runTime         400`  
+`#define endX 1`  
+`#define endY 1`  
+`#define startX 8`  
+`#define startY 15`  
   
-	`pause(1000);`
-	`putchar(CLS);`
-	`fdserial_rxFlush(xbee);/////////`
+`char char2lowercase (char c);`   
+  
+`int DO = 22, CLK = 23, DI = 24, CS = 25;    `  
+  
+`char mazeArray[mazeWidth][mazeHeight];`  
+  `int endpointX = endX;`  
+  `int endpointY = endY;`  
+  
+`int main (void) {`  
+  
+   `fdserial *xbee;`  
+	`xbee = fdserial_open(PIN_XBEE_RX, PIN_XBEE_TX, 0, 9600);`  
+	`drive_pins(PIN_SERVO_LEFT, PIN_SERVO_RIGHT);`  
+  
+	`pause(1000);`  
+	`putchar(CLS);`  
+	`fdserial_rxFlush(xbee);/////////`  
  
-  `int direction = 0; //0:forward, -1:left, 1:right, 2,-2:back,`
-  `int yaxis = mazeHeight; //starting point`
-  `int xaxis = (mazeWidth)/2;`
-  `int walk = 0; //0:stop 1:forward -1:backward`
-  `int cmDist;`
+  `int direction = 0; //0:forward, -1:left, 1:right, 2,-2:back,`  
+  `int yaxis = mazeHeight; //starting point`  
+  `int xaxis = (mazeWidth)/2;`  
+  `int walk = 0; //0:stop 1:forward -1:backward`  
+  `int cmDist;`  
   
-  `for(int i=0; i<mazeWidth; i++){ //fill the maze with wall`
-     `for(int j=0; j<mazeHeight; j++){`
-        `mazeArray[i][j]='2';`
+  `for(int i=0; i<mazeWidth; i++){ //fill the maze with wall`  
+     `for(int j=0; j<mazeHeight; j++){`  
+        `mazeArray[i][j]='2';`  
      `}`
   `}`
-   `servo_angle(STANDARD_MOTOR, 900);`
-    `int button = input(9);`
-    `while(!button){`
-      `print("waiting for the button to be pressed\n");`
-      `button = input(9);`
-      `pause(1000);`
-    `}      `
-`while (1) {`
-  `cmDist = ping_cm(PING);`
-  `print("cmDist = %d\n", cmDist);`
-  `if(cmDist <=10){`
-    `drive_speeds(0, 0);`
-    `servo_angle(STANDARD_MOTOR, 1800);//turn the head to left`
-    `pause(1000);`
-    `cmDist = ping_cm(PING);`
-    `print("in direction -1, cmDist = %d\n", cmDist);`
-    `pause(1000);`
-    `if(cmDist <=20){`
-      `servo_angle(STANDARD_MOTOR, 0);//turn the head to right`
-      `pause(1000);`
-      `cmDist = ping_cm(PING);`
-      `print("in direction 1, cmDist = %d\n", cmDist);`
-      `pause(1000);`
-      `if(cmDist <= 20){`
-        `servo_angle(STANDARD_MOTOR, 900);`
-        `drive_speeds(-50,50);//turn back//////////////////`
-        `pause(turnTime*2);`
-        `direction -=2;`
-        `walk = 1;`
-      `}`
-      `else{`
-      `servo_angle(STANDARD_MOTOR, 900);`
-      `drive_speeds(50, -50); //turn right////////////////////`
-      `pause(turnTime-200);`
-      `direction +=1;`
-      `walk =1;`
-      `}                 `
-    `}      `
-    `else{`
-      `servo_angle(STANDARD_MOTOR, 900);`
-      `drive_speeds(-50, 50); //turn left////////////////////`
-      `pause(turnTime-50);`
-      `direction -=1;`
-      `walk =1;`
-    `}    `
-  `}`
-  `else{`
-    `drive_speeds(50, 50);///////////////////////`
-    `walk =1;`
-  `}    `
-  `pause(runTime);  `
+   `servo_angle(STANDARD_MOTOR, 900);`  
+    `int button = input(9);`  
+    `while(!button){`  
+      `print("waiting for the button to be pressed\n");`  
+      `button = input(9);`  
+      `pause(1000);`  
+    `}      `  
+`while (1) {`  
+  `cmDist = ping_cm(PING);`  
+  `print("cmDist = %d\n", cmDist);`  
+  `if(cmDist <=10){`  
+    `drive_speeds(0, 0);`  
+    `servo_angle(STANDARD_MOTOR, 1800);//turn the head to left`  
+    `pause(1000);`      
+    `cmDist = ping_cm(PING);`     
+    `print("in direction -1, cmDist = %d\n", cmDist);`     
+    `pause(1000);`     
+    `if(cmDist <=20){`     
+      `servo_angle(STANDARD_MOTOR, 0);//turn the head to right`     
+      `pause(1000);`     
+      `cmDist = ping_cm(PING);`     
+      `print("in direction 1, cmDist = %d\n", cmDist);`     
+      `pause(1000);`     
+      `if(cmDist <= 20){`     
+        `servo_angle(STANDARD_MOTOR, 900);`     
+        `drive_speeds(-50,50);//turn back//////////////////`     
+        `pause(turnTime*2);`     
+        `direction -=2;`     
+        `walk = 1;`     
+      `}`     
+      `else{`     
+      `servo_angle(STANDARD_MOTOR, 900);`     
+      `drive_speeds(50, -50); //turn right////////////////////`     
+      `pause(turnTime-200);`     
+      `direction +=1;`     
+      `walk =1;`     
+      `}                 `     
+    `}      `     
+    `else{`     
+      `servo_angle(STANDARD_MOTOR, 900);`     
+      `drive_speeds(-50, 50); //turn left////////////////////`     
+      `pause(turnTime-50);`     
+      `direction -=1;`     
+      `walk =1;`     
+    `}    `     
+  `}`     
+  `else{`     
+    `drive_speeds(50, 50);///////////////////////`     
+    `walk =1;`     
+  `}    `     
+  `pause(runTime);  `     
      
      
-		`int ch = fdserial_rxCheck(xbee);  `
-   	`ch = char2lowercase(ch);`
-		`fdserial_rxFlush(xbee);`
-		`switch ((char) ch) {   //for keyboard controll`
+		`int ch = fdserial_rxCheck(xbee);  `     
+   	`ch = char2lowercase(ch);`     
+		`fdserial_rxFlush(xbee);`     
+		`switch ((char) ch) {   //for keyboard controll`     
 
-			`case 'd':`
-				`print("Stop\n");`
-				`drive_speeds(0, 0);`
-          `walk = 0;`
-          `pause(5000);`
-				`break;`
-       `case 'p':`
-          `print("solve the maze\n");`
-          `drive_speeds(0,0);`
-          `endpointX=xaxis+1;`
-          `endpointY=yaxis+1;`
-          `print("endpoint:(%d,%d)\n",endpointX,endpointY);`
-          `runMaze();`
+			`case 'd':`     
+				`print("Stop\n");`     
+				`drive_speeds(0, 0);`     
+          `walk = 0;`     
+          `pause(5000);`     
+				`break;`     
+       `case 'p':`     
+          `print("solve the maze\n");`     
+          `drive_speeds(0,0);`     
+          `endpointX=xaxis+1;`     
+          `endpointY=yaxis+1;`     
+          `print("endpoint:(%d,%d)\n",endpointX,endpointY);`     
+          `runMaze();`     
           
-          `pause(5000);`
-          
-          `xaxis = startX+1;`
-          `yaxis = startY+1;`
+          `pause(5000);`     
+               
+          `xaxis = startX+1;`     
+          `yaxis = startY+1;`     
           
 
-`/*          sd_mount(DO, CLK, DI, CS); `
-          `FILE *fp = fopen("mazeArray.txt","w");///////////////////////////`
-          `if(fp){`
-             `print("in main, success to open file\n");`
-          `}`
-          `else if(!fp){`
-             `print("in main, fail to open file\n");  `
-          `} `
+`/*          sd_mount(DO, CLK, DI, CS); `     
+          `FILE *fp = fopen("mazeArray.txt","w");///////////////////////////`     
+          `if(fp){`     
+             `print("in main, success to open file\n");`     
+          `}`     
+          `else if(!fp){`     
+             `print("in main, fail to open file\n");  `     
+          `} `     
 
           `for(int i = 0; i<mazeWidth; i++){`
              `for(int j = 0; j<mazeHeight; j++){`
