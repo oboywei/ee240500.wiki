@@ -362,67 +362,67 @@
        `rundirection = 0;`     
 		`} `     
 		`else if( maze[y_pos][x_pos -1] == '0'){  //left`     
-			`maze[y_pos][x_pos] = '1';`
-			`x_pos = x_pos -1;`
-       `pastdirection=rundirection;`
-       `rundirection = -1;`
-  		`}`
-		`else if( maze[y_pos + 1][x_pos] == '0'){ //down`
-			`maze[y_pos][x_pos] = '1';`
-			`y_pos = y_pos+1;`
-       `pastdirection=rundirection;`
-       `rundirection = 2;`
-		`}	`
-		`else if( maze[y_pos][x_pos +1] == '0'){  //right`
-			`maze[y_pos][x_pos] = '1';`
-			`x_pos = x_pos +1;`
-       `pastdirection=rundirection;`
-       `rundirection = 1;`
-		`}	`
-		`else{`
-			`print("No way out!2");`
-			`break;`
-		`}`
-     `print("\n");`
-     `for(i=0;i<y;i++){     //print the running maze routh`
-       `for(j=0;j<x;j++){`
-         `print("%c",maze[i+1][j+1]);`
-       `}`
-       `print("\n");`
-     `} `
+			`maze[y_pos][x_pos] = '1';`     
+			`x_pos = x_pos -1;`     
+       `pastdirection=rundirection;`     
+       `rundirection = -1;`     
+  		`}`     
+		`else if( maze[y_pos + 1][x_pos] == '0'){ //down     `     
+			`maze[y_pos][x_pos] = '1';`          
+			`y_pos = y_pos+1;`     
+       `pastdirection=rundirection;`     
+       `rundirection = 2;`     
+		`}	`     
+		`else if( maze[y_pos][x_pos +1] == '0'){  //right`     
+			`maze[y_pos][x_pos] = '1';`     
+			`x_pos = x_pos +1;`     
+       `pastdirection=rundirection;`     
+       `rundirection = 1;`     
+		`}	`     
+		`else{`     
+			`print("No way out!2");`     
+			`break;`     
+		`}`     
+     `print("\n");`     
+     `for(i=0;i<y;i++){     //print the running maze routh`     
+       `for(j=0;j<x;j++){`     
+         `print("%c",maze[i+1][j+1]);`     
+       `}`     
+       `print("\n");`     
+     `} `          
       
-     `if(rundirection == pastdirection){`
-       `drive_speeds(50, 50);`
-       `pause(100);`
-     `}`
-     `else if(rundirection == pastdirection-1 || rundirection == pastdirection+3){//turnleft`
-     `drive_speeds(0, 0);pause(100);`
-       `drive_speeds(-50, 50);`
-       `pause(turnTime*2-50);`
-       `drive_speeds(50, 50);`
-       `pause(runTime);`
-     `}`
-     `else if(rundirection == pastdirection+1 || rundirection == pastdirection-3){//turnright`
-     `drive_speeds(0, 0);pause(100);`
-       `drive_speeds(50, -50);`
-       `pause(turnTime*2-200);`
-       `drive_speeds(50, 50);`
-       `pause(runTime);`
-     `}`
-     `else if(rundirection == pastdirection-2 || rundirection == pastdirection+2){//turnback`
-     `drive_speeds(0, 0);pause(100);`
-       `drive_speeds(-50, 50);`
-       `pause(turnTime*4);`
-       `drive_speeds(50, 50);`
-       `pause(runTime);`
-     `}             `
-     
-     `pause(runTime);`
-	`}`
+     `if(rundirection == pastdirection){`     
+       `drive_speeds(50, 50);`     
+       `pause(100);`     
+     `}`     
+     `else if(rundirection == pastdirection-1 || rundirection == pastdirection+3){//turnleft`     
+     `drive_speeds(0, 0);pause(100);`     
+       `drive_speeds(-50, 50);`          
+       `pause(turnTime*2-50);`     
+       `drive_speeds(50, 50);`     
+       `pause(runTime);`     
+     `}`     
+     `else if(rundirection == pastdirection+1 || rundirection == pastdirection-3){//turnright`     
+     `drive_speeds(0, 0);pause(100);`     
+       `drive_speeds(50, -50);`     
+       `pause(turnTime*2-200);`     
+       `drive_speeds(50, 50);`     
+       `pause(runTime);`     
+     `}`     
+     `else if(rundirection == pastdirection-2 || rundirection == pastdirection+2){//turnback`     
+     `drive_speeds(0, 0);pause(100);`     
+       `drive_speeds(-50, 50);`     
+       `pause(turnTime*4);`     
+       `drive_speeds(50, 50);`     
+       `pause(runTime);`     
+     `}             `     
+          
+     `pause(runTime);`     
+	`}`     
 	
-	`show_stack(&path, endpointX, endpointY);`
-	`free(maze);`
-	`stack_destroy(&path);`
-`}`
-  
-`}   `
+	`show_stack(&path, endpointX, endpointY);`     
+	`free(maze);`     
+	`stack_destroy(&path);`     
+`}`     
+       
+`}   `     
