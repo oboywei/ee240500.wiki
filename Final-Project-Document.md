@@ -111,18 +111,18 @@
   `pause(runTime);  `     
      
      
-		`int ch = fdserial_rxCheck(xbee);  `     
-   	`ch = char2lowercase(ch);`     
-		`fdserial_rxFlush(xbee);`     
-		`switch ((char) ch) {   //for keyboard controll`     
+		`int ch = fdserial_rxCheck(xbee);  `          
+   	`ch = char2lowercase(ch);`                
+		`fdserial_rxFlush(xbee);`          
+		`switch ((char) ch) {   //for keyboard controll`          
 
-			`case 'd':`     
-				`print("Stop\n");`     
-				`drive_speeds(0, 0);`     
-          `walk = 0;`     
-          `pause(5000);`     
-				`break;`     
-       `case 'p':`     
+			`case 'd':`          
+				`print("Stop\n");`          
+				`drive_speeds(0, 0);`          
+          `walk = 0;`          
+          `pause(5000);`          
+				`break;`          
+       `case 'p':`          
           `print("solve the maze\n");`     
           `drive_speeds(0,0);`     
           `endpointX=xaxis+1;`     
@@ -201,167 +201,167 @@
    
 `}`
 
-`char char2lowercase (char c) {`
-	`return 'A'<=c && c<='Z' ? c+32 : c;`
-`}`
+`char char2lowercase (char c) {`     
+	`return 'A'<=c && c<='Z' ? c+32 : c;`     
+`}`     
 
-`struct stack_node{`
-	`int element_x;`
-	`int element_y;`
-	`struct stack_node *next;`
-`};`
+`struct stack_node{`     
+	`int element_x;`     
+	`int element_y;`     
+	`struct stack_node *next;`     
+`};`     
+     
+`struct stack{`     
+	`struct stack_node *top;`     
+`};`     
 
-`struct stack{`
-	`struct stack_node *top;`
-`};`
+`void push (int elem_x, int elem_y, struct stack *s1){`     
+	`struct stack_node *new_node = (struct stack_node *)malloc(sizeof(struct stack_node));`     
+	`new_node->next = s1->top;`     
+	`new_node->element_x = elem_x -1;`     
+	`new_node->element_y = elem_y -1;`     
+	`s1->top = new_node;	`     
+`}`     
 
-`void push (int elem_x, int elem_y, struct stack *s1){`
-	`struct stack_node *new_node = (struct stack_node *)malloc(sizeof(struct stack_node));`
-	`new_node->next = s1->top;`
-	`new_node->element_x = elem_x -1;`
-	`new_node->element_y = elem_y -1;`
-	`s1->top = new_node;	`
-`}`
+`void show_stack(struct stack *s, int x, int y){`     
+	`struct stack_node *tmp =  s->top;`     
+	`while( tmp != NULL){`     
+		`print("(%d,%d)", tmp->element_x, tmp->element_y);`     
+		`if(tmp->element_x == x-1 && tmp->element_y == y-1){`     
+			`break;`     
+		`}`     
+		`print("->");`     
+		`tmp = tmp->next;`     
+	`}`     
+`}`     
+     
+`void stack_destroy(struct stack *s){`     
+	`struct stack_node *tmp;`     
+	`while( tmp != NULL){`     
+		`tmp =  s->top->next;`     
+		`free(s->top);`     
+		`s->top = tmp;`     
+	`}`     
+`} `     
+     
+`void runMaze(){`     
+	`struct stack path;`     
+	`path.top = NULL;`     
+	`int i, j, k, x, y, count;`     
+	`char c;	`          
+`//	FILE *fp;`     
+`//	fp = fopen("input.txt", "r");`     
+	`//fscanf(fp, "%d %d", &x, &y);`     
+	`x=mazeWidth;`     
+   `y=mazeHeight;`     
+	`//Each side length of maze is increased by 2, for putting a layer of "wall" around the maze`     
+	`char **maze = (char**)malloc((y+2)*sizeof(char*));`     
+	`for(i=0; i<y+2; i++){`          
+		`maze[i] = (char*)malloc((x+2)*sizeof(char));`     
+	`}`     
+	     
+	`//Fill in maze array with "walls" (1)`     
+	`for(i=0; i<y+2; i++){`     
+		`for(j=0; j<x+2; j++){`     
+			`maze[i][j] = '2';`     
+		`}`     
+	`}`     
+     
 
-`void show_stack(struct stack *s, int x, int y){`
-	`struct stack_node *tmp =  s->top;`
-	`while( tmp != NULL){`
-		`print("(%d,%d)", tmp->element_x, tmp->element_y);`
-		`if(tmp->element_x == x-1 && tmp->element_y == y-1){`
-			`break;`
-		`}`
-		`print("->");`
-		`tmp = tmp->next;`
-	`}`
-`}`
-
-`void stack_destroy(struct stack *s){`
-	`struct stack_node *tmp;`
-	`while( tmp != NULL){`
-		`tmp =  s->top->next;`
-		`free(s->top);`
-		`s->top = tmp;`
-	`}`
-`} `
-
-`void runMaze(){`
-	`struct stack path;`
-	`path.top = NULL;`
-	`int i, j, k, x, y, count;`
-	`char c;	`
-`//	FILE *fp;`
-`//	fp = fopen("input.txt", "r");`
-	`//fscanf(fp, "%d %d", &x, &y);`
-	`x=mazeWidth;`
-   `y=mazeHeight;`
-	`//Each side length of maze is increased by 2, for putting a layer of "wall" around the maze`
-	`char **maze = (char**)malloc((y+2)*sizeof(char*));`
-	`for(i=0; i<y+2; i++){`
-		`maze[i] = (char*)malloc((x+2)*sizeof(char));`
-	`}`
-	
-	`//Fill in maze array with "walls" (1)`
-	`for(i=0; i<y+2; i++){`
-		`for(j=0; j<x+2; j++){`
-			`maze[i][j] = '2';`
-		`}`
-	`}`
-
-
-	`for(i=0; i<y; i++){`
-		`for(j=0; j<x; j++){`
-				`maze[i+1][j+1] = mazeArray[i][j];		`
-		`}`
-	`}`
+	`for(i=0; i<y; i++){`     
+		`for(j=0; j<x; j++){`     
+				`maze[i+1][j+1] = mazeArray[i][j];		     `
+		`}`     
+	`}`     
   `for(i=0;i<y;i++){`
-    `for(j=0;j<x;j++){`
-      `print("%c",maze[i+1][j+1]);`
-    `}`
-    `print("\n");`
-  `}          `
-	
-	`//If exit is wall, then there is no way out.`
-	`if(maze[endpointY][endpointX] == '2'){`
-		`print("No way out!1");`
-	`}`
-	`else{`
-		
-	`//If a point has less than 2 sides with open space, then it is a dead end. After filling in all dead ends, the space left is the path.`
-	`//Entrance and exit must stay open `
-	`for(k=0; k<(x*y); k++){`
-		`for(i=1; i<y+1; i++){`
-			`for(j=1; j<x+1; j++){`
-				`count = 0;`
-				`if(maze[i + 1][j] == '0'){`
-					`count++;`
-				`}`
-				`if(maze[i - 1][j] == '0'){`
-					`count++;`
-				`}`
-				`if(maze[i][j + 1] == '0'){`
-					`count++;`
-				`}`
-				`if(maze[i][j - 1] == '0'){`
-					`count++;`
-				`}`
-				`if(count < 2 ){`
-					`maze[i][j] = '2';`
-				`}`
-				`maze[endpointY][endpointX] = '0';`
-				`maze[startY][startX] = '0';`
-			`}`
-		`}`
-	`}`
-   `print("\n");`
-   `for(i=0;i<y;i++){     //print the solved maze routh`
-    `for(j=0;j<x;j++){`
-      `print("%c",maze[i+1][j+1]);`
-    `}`
-    `print("\n");`
-  `}  `
+    `for(j=0;j<x;j++){`     
+      `print("%c",maze[i+1][j+1]);`     
+    `}`     
+    `print("\n");`     
+  `}          `     
+	     
+	`//If exit is wall, then there is no way out.`     
+	`if(maze[endpointY][endpointX] == '2'){`     
+		`print("No way out!1");`     
+	`}`     
+	`else{`     
+		     
+	`//If a point has less than 2 sides with open space, then it is a dead end. After filling in all dead ends, the space left is the path.`     
+	`//Entrance and exit must stay open `     
+	`for(k=0; k<(x*y); k++){`     
+		`for(i=1; i<y+1; i++){`     
+			`for(j=1; j<x+1; j++){`     
+				`count = 0;`     
+				`if(maze[i + 1][j] == '0'){`     
+					`count++;`     
+				`}`     
+				`if(maze[i - 1][j] == '0'){`     
+					`count++;`     
+				`}`     
+				`if(maze[i][j + 1] == '0'){`     
+					`count++;`     
+				`}`     
+				`if(maze[i][j - 1] == '0'){`     
+					`count++;`     
+				`}`     
+				`if(count < 2 ){`     
+					`maze[i][j] = '2';`     
+				`}`     
+				`maze[endpointY][endpointX] = '0';`     
+				`maze[startY][startX] = '0';`     
+			`}`     
+		`}`     
+	`}`     
+   `print("\n");`     
+   `for(i=0;i<y;i++){     //print the solved maze routh`     
+    `for(j=0;j<x;j++){`     
+      `print("%c",maze[i+1][j+1]);`     
+    `}`     
+    `print("\n");`     
+  `}  `     
 
-`//run the solved maze routh`
-`int x_pos = startX;`
-`int y_pos = startY;`
-`int rundirection=0;`
-`int pastdirection=0;`
-	`while(1){///////`
-		`if( x_pos == endpointX && y_pos == endpointY){`
-       `drive_speeds(0, 0);`
-       `freqout(4, 500, 1568);`
-       `pause(10);`
-       `freqout(4, 500, 1318);  `
-       `pause(10);`
-       `freqout(4, 1000, 1318);`
-       `pause(10);`
-       `freqout(4, 500, 1397);`
-       `pause(10);`
-       `freqout(4, 500, 1175);`
-       `pause(10);`
-       `freqout(4, 1000, 1175);`
-       `pause(10);`
-       `freqout(4, 500, 1046);`
-       `pause(10);`
-       `freqout(4, 500, 1175);`
-       `pause(10);`
-       `freqout(4, 500, 1318);`
-       `pause(10);`
-       `freqout(4, 500, 1397);`
-       `pause(10);`
-       `freqout(4, 500, 1568);`
-       `pause(10);`
-       `freqout(4, 500, 1568);`
-       `pause(10);`
-       `freqout(4, 1000, 1568);`
-			`break;`
-		`}`
-		`else if( maze[y_pos - 1][x_pos] == '0'){ //up`
-			`maze[y_pos][x_pos] = '1';`
-			`y_pos = y_pos-1;`
-       `pastdirection=rundirection;`
-       `rundirection = 0;`
-		`} `
-		`else if( maze[y_pos][x_pos -1] == '0'){  //left`
+`//run the solved maze routh`     
+`int x_pos = startX;`     
+`int y_pos = startY;`     
+`int rundirection=0;`     
+`int pastdirection=0;`     
+	`while(1){///////`     
+		`if( x_pos == endpointX && y_pos == endpointY){`     
+       `drive_speeds(0, 0);`     
+       `freqout(4, 500, 1568);`     
+       `pause(10);`     
+       `freqout(4, 500, 1318);  `     
+       `pause(10);`     
+       `freqout(4, 1000, 1318);`     
+       `pause(10);`     
+       `freqout(4, 500, 1397);`     
+       `pause(10);`     
+       `freqout(4, 500, 1175);`     
+       `pause(10);`     
+       `freqout(4, 1000, 1175);`     
+       `pause(10);`     
+       `freqout(4, 500, 1046);`     
+       `pause(10);`     
+       `freqout(4, 500, 1175);`     
+       `pause(10);`     
+       `freqout(4, 500, 1318);`     
+       `pause(10);`     
+       `freqout(4, 500, 1397);`     
+       `pause(10);`     
+       `freqout(4, 500, 1568);`     
+       `pause(10);`     
+       `freqout(4, 500, 1568);`     
+       `pause(10);`     
+       `freqout(4, 1000, 1568);`     
+			`break;`     
+		`}`     
+		`else if( maze[y_pos - 1][x_pos] == '0'){ //up`     
+			`maze[y_pos][x_pos] = '1';`     
+			`y_pos = y_pos-1;`     
+       `pastdirection=rundirection;`     
+       `rundirection = 0;`     
+		`} `     
+		`else if( maze[y_pos][x_pos -1] == '0'){  //left`     
 			`maze[y_pos][x_pos] = '1';`
 			`x_pos = x_pos -1;`
        `pastdirection=rundirection;`
